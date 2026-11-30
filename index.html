@@ -2686,10 +2686,10 @@ function makeMemoryFigure(c){
     armL.rotation.set(-1.0,0,.5);armR.rotation.set(-1.0,0,-.5);armL.lo.rotation.set(-.5,0,.9);armR.lo.rotation.set(-.5,0,-.9);torso.rotation.x=.18;headG.position.z=.06;headG.rotation.set(.62,0,0);}
   if(c.pose==='stand'){armL.rotation.set(.05,0,-.06);armR.rotation.set(0,0,.05);armL.lo.rotation.x=.12;armR.lo.rotation.z=.1;body.rotation.x=.06;headG.rotation.set(.32,0,0);}
   root.scale.setScalar(.94);
-  return {root,body,headG,head};
+  return {root,body,headG,head,sightParts:[head,torso,armL,armR]};
 }
 const Memory={
-  figs:[],_face:new THREE.Vector3(),_dir:new THREE.Vector3(),_probe:{p:new THREE.Vector3(),n:new THREE.Vector3()},
+  figs:[],_point:new THREE.Vector3(),_screen:new THREE.Vector3(),_dir:new THREE.Vector3(),_probe:{p:new THREE.Vector3(),n:new THREE.Vector3()},
   init(){
     for(const c of CaveLayout.pockets){
       const f=makeMemoryFigure(c),r=f.root;r.name='remembered-'+c.pose;
@@ -2702,18 +2702,34 @@ const Memory={
       const maxYaw=c.pose==='stand'?2.3:1.35;
       f.h0={x:f.headG.rotation.x,y:f.headG.rotation.y};
       f.h1={x:clamp(-Math.atan2(dl.y,Math.hypot(dl.x,dl.z)),-.75,.75),y:clamp(Math.atan2(dl.x,dl.z),-maxYaw,maxYaw)};
-      f.seen=false;f.turn=0;r.visible=false;SURF.scene.add(r);this.figs.push(f);
+      f.seen=false;f.turn=0;f.lookTime=0;r.visible=false;SURF.scene.add(r);this.figs.push(f);
     }
   },
   allSeen(){return this.figs.length>0&&this.figs.every(f=>f.seen);},
-  restore(list){this.figs.forEach((f,i)=>{f.seen=!!(list&&list[i]);f.turn=f.seen?1:0;const h=f.seen?f.h1:f.h0;f.headG.rotation.set(h.x,h.y,0);});},
+  restore(list){this.figs.forEach((f,i)=>{f.seen=!!(list&&list[i]);f.turn=f.seen?1:0;f.lookTime=0;const h=f.seen?f.h1:f.h0;f.headG.rotation.set(h.x,h.y,0);});},
+  watchingFigure(f,eye){
+    camera.updateWorldMatrix(true,false);
+    for(const part of f.sightParts){
+      part.getWorldPosition(this._point);
+      this._dir.subVectors(this._point,eye);
+      const distance=this._dir.length();
+      if(distance<=0||distance>=3.5)continue;
+      this._screen.copy(this._point).project(camera);
+      if(this._screen.z<-1||this._screen.z>1||Math.abs(this._screen.x)>.55||Math.abs(this._screen.y)>.6)continue;
+      if(!Terrain.ray(eye,this._dir.divideScalar(distance),distance,this._probe))return true;
+    }
+    return false;
+  },
   update(dt,eye){
     for(const f of this.figs){
-      const near=eye.y<-2&&eye.distanceToSquared(f.root.position)<25;f.root.visible=near;if(!near)continue;
+      const near=eye.y<-2&&eye.distanceToSquared(f.root.position)<25;f.root.visible=near;
+      if(!near){f.lookTime=0;continue;}
       if(!f.seen){
-        f.root.updateMatrixWorld(true);f.head.getWorldPosition(this._face);
-        this._dir.copy(this._face).sub(eye);const distance=this._dir.length();this._dir.normalize();
-        if(distance<3.2&&viewDir(_vg).dot(this._dir)>.65&&!Terrain.ray(eye,this._dir,Math.max(0,distance-.3),this._probe)){f.seen=true;f.turn=0;AU.crumble(2.6);}
+        f.head.getWorldPosition(this._point);
+        this._dir.subVectors(this._point,eye);const distance=this._dir.length();this._dir.normalize();
+        const faceSeen=distance<3.2&&viewDir(_vg).dot(this._dir)>.65&&!Terrain.ray(eye,this._dir,Math.max(0,distance-.3),this._probe);
+        if(!faceSeen)f.lookTime=this.watchingFigure(f,eye)?f.lookTime+dt:0;
+        if(faceSeen||f.lookTime>=.45){f.seen=true;f.turn=0;AU.crumble(2.6);}
       }
       if(f.seen&&f.turn<1){f.turn=Math.min(1,f.turn+dt/2.6);const e=easeInOut(f.turn);f.headG.rotation.set(lerp(f.h0.x,f.h1.x,e),lerp(f.h0.y,f.h1.y,e),0);}
     }
@@ -3585,6 +3601,8 @@ const Game={
   // ----- hidden ending: after the last remembered person, up into the sky -----
   endingReady(){return !G.ended&&Memory.allSeen();},
   startEnding(){
+    // Resume an interrupted ending from this landing, before the camera takes over.
+    Save.flush(true);
     G.state='ending';Input.enabled=false;Input.release();
     UI.act(null);UI.showPouch(false);UI.cross(false);UI.digBtn(false);UI.hint(null);UI.minimap(false);$('toast').classList.remove('show');
     if(UI.inspOpen)UI.closeInspect();
