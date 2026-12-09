@@ -2783,6 +2783,28 @@ const Inner={
     let open=0;for(const [x,y,z] of [[0.06,0,0],[-0.06,0,0],[0,0,0.06],[0,0,-0.06],[0,-0.04,0]])if(Terrain.sample(p.x+x,p.y+y,p.z+z)<0)open++;
     return open>=4;
   },
+  stoneFlakes(eye,aim,floor){
+    const stone=this.items.find(it=>it.id==='stonetool'&&it.state==='buried');
+    if(!stone)return;
+    const tip=stone.pos.clone();tip.y+=0.09;
+    // Look across the open part of the hole to the clay covering the stone.
+    const origin=floor.clone().addScaledVector(aim,-Math.min(0.22,eye.distanceTo(floor)));
+    const toward=tip.clone().sub(origin);
+    const wall={p:V3(),n:V3()};
+    if(!Terrain.ray(origin,toward.clone().normalize(),toward.length(),wall))return;
+    // Aim just inside the clay and keep the first face actually visible from the eye.
+    const sight=wall.p.clone().addScaledVector(wall.n,-0.015).sub(eye);
+    if(!Terrain.ray(eye,sight.clone().normalize(),sight.length()+0.03,wall))return;
+    this.stoneSeam={wall:wall.p.clone(),tip};
+    const spot=wall.p.clone().addScaledVector(wall.n,0.018);
+    for(let i=0;i<7;i++){
+      const chip=new THREE.Mesh(this.debrisGeo,TM({color:i%2?0x999da5:0xc2c4c8}));
+      const size=rr(0.011,0.024);chip.scale.set(size,size*0.65,size*0.9);
+      chip.position.copy(spot).add(V3(rr(-0.012,0.012),rr(0,0.024),rr(-0.012,0.012)));
+      const v=wall.n.clone().multiplyScalar(rr(0.18,0.32));v.y+=rr(0.04,0.16);
+      SURF.scene.add(chip);this.debris.push({m:chip,v,t:0,dur:0.65,spin:V3(rr(-6,6),rr(-6,6),rr(-6,6))});
+    }
+  },
   depthK(y){return smoothstep(0.1,-STRATA[4].bot,-y);},
   updateTarget(o,d){
     const T=this.target;T.hit=Terrain.ray(o,d,1.9,T);
@@ -2805,15 +2827,25 @@ const Inner={
     if(T.block==='hard'){AU.clank();this.puff(p,0x66616c,2);G.shake=0.35;return 'hard';}
     if(T.block==='tool'){
       AU.tink();this.puff(p,STRATA[T.si].col2,2);G.shake=0.3;this.tinks++;
+      if(G.tool===1&&si===2&&this.tinks>=3&&G.t>=(this.nextStoneCue||0)){
+        this.stoneFlakes(o,d,p);this.nextStoneCue=G.t+2.5;
+      }
       if(G.tool<2&&this.tinks>=3&&(!this.toolHintT||G.t-this.toolHintT>10)){this.toolHintT=G.t;UI.hint(G.tool===0?'맨손으로는 안 파진다. 근처에 나뭇가지가 박혀 있다.':'나뭇가지로는 안 파진다. 점토 속에 돌이 묻혀 있다.',4200);}
-      if(G.tool===2&&T.si>=3&&this.tinks>=2&&!G.sandHint){G.sandHint=true;UI.hint('움집에서 돌과 나뭇가지를 묶을 수 있다.',5000);}
+      if(G.tool===2&&T.si>=3&&this.tinks>=2)G.sandHint=true;
       return 'tool';
     }
     this.tinks=0;
     const caveDig=G.tool===3&&p.y<CaveLayout.ceiling;
     const r=caveDig?.32:TOOL_R[G.tool]*STR_K[si];
-    const removed=Terrain.carveDisc(p,T.n,r,caveDig?.065:TOOL_SCOOP[G.tool]*STR_K[si],G.tool);
+    let removed=Terrain.carveDisc(p,T.n,r,caveDig?.065:TOOL_SCOOP[G.tool]*STR_K[si],G.tool);
     if(!Terrain.lastCarveChanged){AU.tink();return 'hard';}
+    if(G.tool===1&&si<=1&&this.stoneSeam&&p.distanceTo(this.stoneSeam.wall)<r){
+      // A scrape at the shedding wall opens a narrow crack toward the stone's tip.
+      const toward=this.stoneSeam.tip.clone().sub(p).clampLength(0,0.42);
+      const end=toward.add(p);
+      removed+=Terrain.carve(p.x,p.y,p.z,0.085,G.tool,end.x,end.y,end.z);
+      this.stoneSeam=null;
+    }
     AU.dig(si,G.tool);G.shake=0.35+G.tool*0.12;G.digs++;
     this.burst(p,T.n,d,si,removed);this.maybeFind(p);
     for(const it of this.items){if(it.state==='buried'&&it.pos.distanceTo(p)<r+0.35&&this.toolExposed(it))this.release(it,o,d);}
@@ -2846,6 +2878,7 @@ const Inner={
     this.items.push({id,pos:p.clone(),mesh:m,glint:new THREE.Sprite(),state:'pop',t:0,from:p.clone()});AU.pop();
   },
   release(it,o,d){
+    if(it.id==='stonetool')this.stoneSeam=null;
     it.state='pop';it.t=0;it.from=it.mesh.position.clone();it.mesh.visible=true;it.glint.visible=false;AU.pop();
   },
   spawnLitter(era){
@@ -3141,6 +3174,20 @@ const Input={
 // ---------- UI ----------
 const UI={
   lastPouch:0, hintT:null, toastT:null,
+  craftHintTime:0, craftHintOn:false,
+  updateCraftHint(dt){
+    if(!G.sandHint||G.tool!==2||G.state!=='surface'||this.craftHintTime>=5){
+      if(this.craftHintOn)this.hint(null);
+      return;
+    }
+    if(document.hidden||!Input.enabled||$('toast').classList.contains('show'))return;
+    if(!this.craftHintOn){
+      if($('hint').classList.contains('show'))return;
+      this.hint('움집에서 돌과 나뭇가지를 묶을 수 있다.');
+      this.craftHintOn=true;
+    }
+    this.craftHintTime+=dt;
+  },
   controls(){
     const active=['surface','hut'].includes(G.state)&&Input.enabled&&!this.inspOpen;
     $('controls').hidden=!active;$('controls').classList.toggle('hut',G.state==='hut');if(!active)$('joy').style.display='none';
@@ -3162,7 +3209,7 @@ const UI={
     el.classList.add('show');if(this.toastT)clearTimeout(this.toastT);
     this.toastT=setTimeout(()=>el.classList.remove('show'),isTool?3200:3400);
   },
-  hint(text,ms){if(text&&G.state==='ending')return;const h=$('hint');if(this.hintT)clearTimeout(this.hintT);if(!text){h.classList.remove('show');return;}h.textContent=text;h.classList.add('show');if(ms)this.hintT=setTimeout(()=>h.classList.remove('show'),ms);},
+  hint(text,ms){if(text&&G.state==='ending')return;this.craftHintOn=false;const h=$('hint');if(this.hintT)clearTimeout(this.hintT);if(!text){h.classList.remove('show');return;}h.textContent=text;h.classList.add('show');if(ms)this.hintT=setTimeout(()=>h.classList.remove('show'),ms);},
   act(text,key,corner){const b=$('act');
     if(text){const k=(!G.touch&&key)?`<span class="k">${key}</span>`:'';const html=text+k;if(b._h!==html){b.innerHTML=html;b._h=html;}b.classList.add('show');b.classList.toggle('corner',!!corner);}
     else{b.classList.remove('show');b._h='';}},
@@ -3555,13 +3602,16 @@ const Game={
     if(spot)Hut.place(id,spot[0],spot[1],true,true);else Hut.place(id,P.pos.x-Math.sin(P.yaw)*dist,P.pos.z-Math.cos(P.yaw)*dist);G.pouch.shift();UI.pouch();AU.place();View.place();
     if(G.placed.length===1)UI.hint(G.touch?'놓은 물건을 누르면 돌려 볼 수 있습니다':'놓은 물건을 클릭하면 돌려 볼 수 있습니다',5000);
   },
+  startHutCraft(){
+    if(G.tool!==2||!G.gotStick||!G.hasStone)return;
+    G.state='craft';this.craftT=0;Input.enabled=false;View.mode='craft';View.startCraft();AU.craft();
+  },
   enterHut(){
     G.state='toHut';Input.enabled=false;Input.release();UI.act(null);UI.digBtn(false);UI.fade(true,0.28,'#2b1b0d');AU.step('hut');
     setTimeout(()=>{
       this.sceneKey='hut';P.pos.set(0,0,2.08);P.yaw=0;P.pitch=-0.36;P.camY=P.eye;this.setCam();
       UI.fade(false,0.35);
-      if(G.gotStick&&G.hasStone&&G.sandHint&&G.tool===2){G.state='craft';this.craftT=0;View.mode='craft';View.startCraft();AU.craft();}
-      else{G.state='hut';Input.enabled=true;}
+      G.state='hut';Input.enabled=true;this.startHutCraft();
     },300);
   },
   exitHut(){
@@ -3800,7 +3850,7 @@ const Game={
   // ----- loop -----
   tick(dt){
     G.t+=dt;const t=G.t;
-    UI.controls();Input.update(dt);
+    UI.controls();UI.updateCraftHint(dt);Input.update(dt);
     if(UI.inspOpen){UI.inspRender(dt);if(this.sceneKey==='hut')Hut.update(dt,t);else Surface.update(dt,t);return;}
     const st=G.state;
     if(this.tr)this.updateTransition(dt,t);
@@ -4053,7 +4103,7 @@ const Save={
     P.pos.fromArray(d.player.pos);P.yaw=d.player.yaw;P.pitch=d.player.pitch;P.eye=1.15-0.15*G.age;P.speedK=1-0.25*G.age;P.camY=P.pos.y+P.eye;P.vel.set(0,0,0);P.grounded=false;
     Game.sceneKey=d.player.scene;G.state=d.player.scene;View.setAge(G.age);setAge(Game.playerModel,G.age);View.setTool(G.tool);View.mode='idle';View.swingT=-1;View.visible=true;
     Input.release();Input.enabled=true;Game.setCam();UI.pouch();UI.showPouch(true);UI.cross(true);UI.digBtn(G.state==='surface');UI.act(null);UI.hint(null);UI.minimap(false);Game.mmOn=false;
-    if(d.player.crafting&&G.tool<3){G.state='craft';Game.craftT=0;Input.enabled=false;View.mode='craft';View.startCraft();AU.craft();}
+    if(G.state==='hut')Game.startHutCraft();
     AU.startAmb(G.era,0.6);AU.setMuffle(Game.sceneKey==='hut'||P.pos.y<-0.02,Inner.depthK(P.pos.y));
     this.cache=s.version===2?s.terrain:null;this.cacheRevision=s.version===2?0:-1;this.lastState='';this.active=true;this.paused=false;this.saved=null;this.flush();
   },
