@@ -6,22 +6,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
-<title>침잠하기</title>
+<title data-i18n>침잠하기</title>
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="침잠하기">
+<meta property="og:title" data-i18n-content content="침잠하기">
 <meta property="og:url" content="https://aaffffffffff123-lang.github.io/deep-down/">
 <meta property="og:image" content="https://aaffffffffff123-lang.github.io/deep-down/og-preview-v1.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="움집 앞 흙바닥에 놓인 돌멩이와 나뭇가지">
+<meta property="og:image:alt" data-i18n-content content="움집 앞 흙바닥에 놓인 돌멩이와 나뭇가지">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="침잠하기">
+<meta name="twitter:title" data-i18n-content content="침잠하기">
 <meta name="twitter:image" content="https://aaffffffffff123-lang.github.io/deep-down/og-preview-v1.jpg">
-<meta name="twitter:image:alt" content="움집 앞 흙바닥에 놓인 돌멩이와 나뭇가지">
+<meta name="twitter:image:alt" data-i18n-content content="움집 앞 흙바닥에 놓인 돌멩이와 나뭇가지">
 <style>
   :root{
     --cream:#fff6e4; --cream2:#ffe9c2; --brown:#5a3d1e; --brown2:#8a6238; --line:#e3c48f;
@@ -278,11 +278,25 @@
     #controls #act{min-width:96px !important;}
     #controls #dig{min-width:78px;width:78px;height:78px;}
   }
+  .language-picker{position:absolute;top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;align-items:center;color:#23170c;background:#fffdf6;border:2px solid #1c1009;border-radius:7px;box-shadow:2px 2px 0 #1c1009;}
+  .language-picker span{position:absolute;left:8px;pointer-events:none;}
+  .language-picker select{font:600 14px system-ui,sans-serif;color:inherit;background:transparent;border:0;min-height:44px;padding:0 5px 0 31px;cursor:pointer;}
+  #title.hide .language-picker,body.ending .language-picker{visibility:hidden;}
+  html:lang(en) .card h1.sink,html:lang(ja) .card h1.sink{font-size:min(12vw,94px) !important;-webkit-text-stroke:min(1vw,6px) #1c1009;}
+  html:not(:lang(ko)) .card h1.sink span:nth-child(4){clip-path:none;}
+  html:not(:lang(ko)) .card h1.sink span:last-child{clip-path:inset(0 -20% 22% -20%);}
+  @media(max-height:540px){
+    #title.card{padding-top:max(6px,env(safe-area-inset-top));overflow-y:auto;}
+    #title.card h1.sink{font-size:min(11vw,18vh) !important;}
+    #tground{margin-top:6vh;flex-shrink:0;}
+    #title .btn{margin-top:2vh;padding:7px 32px !important;font-size:20px !important;}
+    #title .hint{margin-bottom:4px;line-height:1.35;}
+  }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<a id="arcade" class="title" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" aria-label="혐규오락실 — 다른 게임 하러 가기" title="혐규오락실"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.00 2.84 C27.19 2.93 30.48 3.49 33.44 4.70 C36.39 5.91 39.79 7.65 41.72 10.08 C43.64 12.51 44.41 16.18 44.97 19.28 C45.53 22.39 45.73 25.72 45.08 28.74 C44.42 31.76 43.07 35.11 41.06 37.40 C39.05 39.69 35.87 41.15 33.03 42.47 C30.19 43.79 27.09 45.14 24.00 45.31 C20.91 45.47 17.40 44.72 14.49 43.46 C11.58 42.19 8.30 40.21 6.54 37.72 C4.78 35.22 4.45 31.57 3.93 28.51 C3.41 25.45 2.76 22.23 3.42 19.37 C4.08 16.52 6.10 13.90 7.91 11.36 C9.72 8.82 11.61 5.56 14.29 4.14 C16.97 2.72 20.81 2.75 24.00 2.84 Z" fill="#fffaf0" stroke="#221a2b" stroke-width="2.7" stroke-linejoin="round"/><g stroke="#221a2b" stroke-width="2.3" stroke-linecap="round" fill="none"><path d="M13.2 8.4V17.9"/><path d="M20.4 6.2V16.6"/><path d="M27.6 6.2V16.6"/><path d="M34.6 8.8V18.3"/></g><g fill="#221a2b"><ellipse cx="18.1" cy="25.2" rx="2" ry="2.3"/><ellipse cx="29.9" cy="25.2" rx="2" ry="2.3"/></g><path d="M19.9 32.3a4.6 4.6 0 0 0 8.2 0" fill="none" stroke="#221a2b" stroke-width="2.3" stroke-linecap="round"/></svg></a>
+<a id="arcade" class="title" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" data-i18n-title data-i18n-aria-label aria-label="혐규오락실 — 다른 게임 하러 가기" title="혐규오락실"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.00 2.84 C27.19 2.93 30.48 3.49 33.44 4.70 C36.39 5.91 39.79 7.65 41.72 10.08 C43.64 12.51 44.41 16.18 44.97 19.28 C45.53 22.39 45.73 25.72 45.08 28.74 C44.42 31.76 43.07 35.11 41.06 37.40 C39.05 39.69 35.87 41.15 33.03 42.47 C30.19 43.79 27.09 45.14 24.00 45.31 C20.91 45.47 17.40 44.72 14.49 43.46 C11.58 42.19 8.30 40.21 6.54 37.72 C4.78 35.22 4.45 31.57 3.93 28.51 C3.41 25.45 2.76 22.23 3.42 19.37 C4.08 16.52 6.10 13.90 7.91 11.36 C9.72 8.82 11.61 5.56 14.29 4.14 C16.97 2.72 20.81 2.75 24.00 2.84 Z" fill="#fffaf0" stroke="#221a2b" stroke-width="2.7" stroke-linejoin="round"/><g stroke="#221a2b" stroke-width="2.3" stroke-linecap="round" fill="none"><path d="M13.2 8.4V17.9"/><path d="M20.4 6.2V16.6"/><path d="M27.6 6.2V16.6"/><path d="M34.6 8.8V18.3"/></g><g fill="#221a2b"><ellipse cx="18.1" cy="25.2" rx="2" ry="2.3"/><ellipse cx="29.9" cy="25.2" rx="2" ry="2.3"/></g><path d="M19.9 32.3a4.6 4.6 0 0 0 8.2 0" fill="none" stroke="#221a2b" stroke-width="2.3" stroke-linecap="round"/></svg></a>
 <div class="ui">
   <div id="pouch"></div>
   <div id="toast"><img alt=""><div class="tt"><div class="tn"><span class="nm"></span><span class="tr"></span></div><div class="tl"></div></div></div>
@@ -290,43 +304,52 @@
   <div id="cross"></div>
   <div id="mm"><canvas id="mmc"></canvas></div>
   <div id="joy" aria-hidden="true"><div id="joyk"></div></div>
-  <div id="controls"><button id="act"></button><button id="dig">파기</button></div>
+  <div id="controls"><button id="act"></button><button id="dig" data-i18n>파기</button></div>
   <div id="fade"></div>
   <div id="insp">
     <div id="attachGuide" hidden>
-      <div class="assemblySteps"><span>1 바탕</span><span id="attachStep2">2 조각</span><span id="attachStep3">3 위치·붙이기</span></div>
+      <div class="assemblySteps"><span data-i18n>1 바탕</span><span id="attachStep2" data-i18n>2 조각</span><span id="attachStep3" data-i18n>3 위치·붙이기</span></div>
       <h2 id="attachTitle"></h2><p id="attachHelp" role="status" aria-live="polite"></p>
     </div>
-    <div id="inspectViewport"><canvas id="inspc"></canvas><span id="attachPreview" hidden>미리보기 · 아직 안 붙였어요</span></div>
+    <div id="inspectViewport"><canvas id="inspc"></canvas><span id="attachPreview" hidden data-i18n>미리보기 · 아직 안 붙였어요</span></div>
     <p id="attachGesture" hidden></p>
-    <div id="attachSelection" hidden><span id="attachBaseName"></span><button id="attachBack">다른 물건 선택</button></div>
+    <div id="attachSelection" hidden><span id="attachBaseName"></span><button id="attachBack" data-i18n>다른 물건 선택</button></div>
     <div id="inspName"></div>
     <div id="inspRare"></div>
     <div id="inspDesc"></div>
     <p id="assembleIntro" hidden role="status" aria-live="polite"></p>
-    <div id="assembleBar" hidden><button id="attachStart">붙이기</button><button id="detachLast">떼기</button></div>
+    <div id="assembleBar" hidden><button id="attachStart" data-i18n>붙이기</button><button id="detachLast" data-i18n>떼기</button></div>
     <p id="attachTrayLabel" hidden></p>
     <div id="attachTray" hidden></div>
     <div id="attachTools" hidden>
-      <button id="attachTurn" disabled>돌리기</button><button id="attachTilt" disabled>기울이기</button>
-      <button id="attachCancel">취소</button><button id="attachConfirm" disabled>붙이기</button>
+      <button id="attachTurn" disabled data-i18n>돌리기</button><button id="attachTilt" disabled data-i18n>기울이기</button>
+      <button id="attachCancel" data-i18n>취소</button><button id="attachConfirm" disabled data-i18n>붙이기</button>
     </div>
-    <div id="inspectActions"><button id="inspClose">닫기</button></div>
+    <div id="inspectActions"><button id="inspClose" data-i18n>닫기</button></div>
   </div>
   <div id="title" class="card">
+    <label class="language-picker"><span aria-hidden="true">🌐</span>
+      <select id="languageSelect" aria-label="언어" data-i18n-aria-label>
+        <option value="auto" data-i18n>자동</option>
+        <option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option>
+        <option lang="ja" value="ja">日本語</option><option lang="zh-Hans" value="zh-Hans">简体中文</option>
+        <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+      </select>
+    </label>
     <h1 class="sink"><span>침</span><span>잠</span><span>하</span><span>기</span></h1>
     <div id="tground"></div>
-    <button id="startBtn" class="btn">시작</button>
-    <button id="newGameBtn" class="btn" hidden>새로 시작</button>
+    <button id="startBtn" class="btn" data-i18n>시작</button>
+    <button id="newGameBtn" class="btn" hidden data-i18n>새로 시작</button>
     <p id="saveNote" role="status" hidden></p>
-    <div class="hint">PC: WASD 이동 · 마우스로 둘러보기 · 왼쪽 버튼 누르고 있으면 파기<br>폰: 왼쪽 화면 어디서든 드래그해 이동 · 오른쪽 화면으로 둘러보기</div>
+    <div class="hint"><span data-i18n>PC: WASD 이동 · 마우스로 둘러보기 · 왼쪽 버튼 누르고 있으면 파기</span><br><span data-i18n>폰: 왼쪽 화면 어디서든 드래그해 이동 · 오른쪽 화면으로 둘러보기</span></div>
   </div>
   <div id="end" class="card">
-    <h1>침잠하기</h1>
-    <button id="againBtn" class="btn">처음부터</button>
+    <h1 data-i18n>침잠하기</h1>
+    <button id="againBtn" class="btn" data-i18n>처음부터</button>
   </div>
 </div>
 <div id="endShield" aria-hidden="true"></div>
+<script src="./deep-down-i18n.js"></script>
 <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -334,6 +357,8 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const translate = DeepDownLanguage.text;
 
 // ---------- utils ----------
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -814,7 +839,7 @@ function snackBag(kind){
     const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,P.bg2);gr.addColorStop(1,P.bg1);c.fillStyle=gr;c.fillRect(0,0,w,h);
     c.fillStyle=P.acc;starPath(c,w*0.5,h*0.6,96,76,18);c.fill();
     drawMotif(c,kind,w*0.5,h*0.62);
-    c.font='900 46px '+FONT;c.textAlign='center';c.lineJoin='round';c.lineWidth=11;c.strokeStyle='rgba(60,20,10,0.85)';c.strokeText(P.label,w/2,98);c.fillStyle='#fff';c.fillText(P.label,w/2,98);
+    c.font='900 46px '+FONT;c.textAlign='center';c.lineJoin='round';c.lineWidth=11;c.strokeStyle='rgba(60,20,10,0.85)';c.strokeText(translate(P.label),w/2,98,w-20);c.fillStyle='#fff';c.fillText(translate(P.label),w/2,98,w-20);
     c.font='800 15px sans-serif';c.fillStyle='rgba(255,255,255,0.92)';c.fillText('SNACK',w/2,124);
     c.fillStyle='#fff';c.beginPath();c.arc(w-42,h-64,22,0,7);c.fill();c.fillStyle=P.bg1;c.font='900 13px sans-serif';c.fillText('NEW',w-42,h-59);
     c.fillStyle='rgba(0,0,0,0.16)';c.fillRect(0,0,w,24);c.fillRect(0,h-24,w,24);
@@ -929,7 +954,7 @@ function penCap(color){
 }
 function ketchup(){
   const tex=canvasTex(128,160,(c,w,h)=>{c.fillStyle='#f4f4f4';c.fillRect(0,0,w,h);c.fillStyle='#d8261c';c.fillRect(8,10,w-16,h-20);
-    c.fillStyle='#fff';c.font='900 25px '+FONT;c.textAlign='center';c.fillText('케첩',w/2,50);
+    c.fillStyle='#fff';c.font='900 25px '+FONT;c.textAlign='center';c.fillText(translate('케첩'),w/2,50,w-10);
     c.fillStyle='#e8402f';c.beginPath();c.arc(w/2,104,26,0,7);c.fill();c.fillStyle='#ff7a5a';c.beginPath();c.arc(w/2-9,95,8,0,7);c.fill();
     c.fillStyle='#3a9a3a';starPath(c,w/2,80,11,4,5);c.fill();
     for(let x=0;x<w;x+=6){c.fillStyle='rgba(0,0,0,0.12)';c.fillRect(x,0,3,10);c.fillRect(x,h-10,3,10);}});
@@ -3136,6 +3161,7 @@ const Input={
     canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
     document.addEventListener('pointerlockchange',()=>{this.locked=document.pointerLockElement===canvas;if(!this.locked)this.mouseDig=false;UI.lockState(this.locked);});
     window.addEventListener('keydown',e=>{
+      if(e.target===$('languageSelect'))return;
       if(e.repeat){if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();return;}
       if(UI.inspOpen){if(e.code==='Escape')UI.closeInspect();return;}
       this.keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
@@ -3202,16 +3228,16 @@ const UI={
   toast(id,isTool,litter){
     if(G.state==='ending')return;
     const it=ITEMS[id];const el=$('toast');
-    el.querySelector('img').src=it.icon||'';el.querySelector('.nm').textContent=it.name;
+    el.querySelector('img').src=it.icon||'';el.querySelector('.nm').textContent=translate(it.name);
     const tr=el.querySelector('.tr');
-    if(isTool){tr.style.display='none';}else{tr.style.display='';tr.textContent=RARE_LABEL[it.r||1];tr.className='tr'+(it.r===2?' r2':it.r===3?' r3':'');}
-    el.querySelector('.tl').textContent=it.litter?(LITTER_LINES[id]||''):(it.d||'');
+    if(isTool){tr.style.display='none';}else{tr.style.display='';tr.textContent=translate(RARE_LABEL[it.r||1]);tr.className='tr'+(it.r===2?' r2':it.r===3?' r3':'');}
+    el.querySelector('.tl').textContent=translate(it.litter?(LITTER_LINES[id]||''):(it.d||''));
     el.classList.add('show');if(this.toastT)clearTimeout(this.toastT);
     this.toastT=setTimeout(()=>el.classList.remove('show'),isTool?3200:3400);
   },
-  hint(text,ms){if(text&&G.state==='ending')return;this.craftHintOn=false;const h=$('hint');if(this.hintT)clearTimeout(this.hintT);if(!text){h.classList.remove('show');return;}h.textContent=text;h.classList.add('show');if(ms)this.hintT=setTimeout(()=>h.classList.remove('show'),ms);},
+  hint(text,ms){if(text&&G.state==='ending')return;this.craftHintOn=false;const h=$('hint');if(this.hintT)clearTimeout(this.hintT);if(!text){h.classList.remove('show');return;}h.textContent=translate(text);h.classList.add('show');if(ms)this.hintT=setTimeout(()=>h.classList.remove('show'),ms);},
   act(text,key,corner){const b=$('act');
-    if(text){const k=(!G.touch&&key)?`<span class="k">${key}</span>`:'';const html=text+k;if(b._h!==html){b.innerHTML=html;b._h=html;}b.classList.add('show');b.classList.toggle('corner',!!corner);}
+    if(text){const k=(!G.touch&&key)?`<span class="k">${key}</span>`:'';const html=translate(text)+k;if(b._h!==html){b.innerHTML=html;b._h=html;}b.classList.add('show');b.classList.toggle('corner',!!corner);}
     else{b.classList.remove('show');b._h='';}},
   digBtn(on){$('dig').classList.toggle('show',!!on&&G.touch);if(!on)$('dig').classList.remove('on');},
   cross(on){$('cross').classList.toggle('show',!!on);},
@@ -3221,9 +3247,9 @@ const UI={
   lockState(locked){
     if(G.touch)return;
     if(!locked&&['surface','hut'].includes(G.state)&&!this.inspOpen)this.hint('화면을 클릭하면 마우스로 둘러볼 수 있습니다',0);
-    else if(locked&&$('hint').textContent.startsWith('화면을 클릭')){if(G.state==='surface'&&!G.digs)this.hint('마당 흙을 내려다보고 마우스 왼쪽을 누르고 있으면 팝니다',7000);else this.hint(null);}
+    else if(locked&&$('hint').textContent===translate('화면을 클릭하면 마우스로 둘러볼 수 있습니다')){if(G.state==='surface'&&!G.digs)this.hint('마당 흙을 내려다보고 마우스 왼쪽을 누르고 있으면 팝니다',7000);else this.hint(null);}
   },
-  assemblyName(it){const n=Assemblage.parts(it).length;return ITEMS[it.id].name+(n>1?` + ${n-1}개`:'');},
+  assemblyName(it){const n=Assemblage.parts(it).length;return translate(ITEMS[it.id].name)+(n>1?translate(' + {0}개',{0:n-1}):'');},
   inspOpen:false, inspR:null, inspScene:null, inspCam:null, inspObj:null, inspDrag:null, inspRot:{x:0.35,y:0.4},
   inspect(subject){
     this.inspItem=typeof subject==='string'?null:subject;this.inspId=this.inspItem?this.inspItem.id:subject;
@@ -3248,7 +3274,7 @@ const UI={
       $('attachCancel').addEventListener('click',()=>{this.cancelAttach();this.refreshInspect();});
       $('attachTurn').addEventListener('click',()=>this.turnAttach('y'));
       $('attachTilt').addEventListener('click',()=>this.turnAttach('x'));
-      $('attachConfirm').addEventListener('click',()=>{const p=this.pendingAttach;if(p&&p.pose&&Hut.attach(this.inspItem,p.source,p.pose)){AU.place();this.cancelAttach();this.assemblyNotice='붙였어요! 「마지막 조각 떼기」로 되돌릴 수 있어요.';this.refreshInspect();}});
+      $('attachConfirm').addEventListener('click',()=>{const p=this.pendingAttach;if(p&&p.pose&&Hut.attach(this.inspItem,p.source,p.pose)){AU.place();this.cancelAttach();this.assemblyNotice='붙였어요! 「떼기」로 되돌릴 수 있어요.';this.refreshInspect();}});
     }
     this.inspRot={x:0.35+(ITEMS[this.inspId].tilt||0)*0.7,y:0.4};this.refreshInspect();
   },
@@ -3256,17 +3282,17 @@ const UI={
   refreshInspect(){
     const it=ITEMS[this.inspId],parts=this.inspItem?Assemblage.parts(this.inspItem):null,joined=parts&&parts.length>1,quiet=joined||this.attachMode;
     $('insp').classList.toggle('working',!!this.inspItem);$('insp').classList.toggle('assembling',this.attachMode);
-    $('inspName').textContent=quiet?'':it.name;$('inspName').hidden=!!quiet;
-    const r=$('inspRare');r.style.display=quiet||it.tool||it.special?'none':'';r.textContent=RARE_LABEL[it.r||1];r.className=it.r===2?'r2':it.r===3?'r3':'';
-    $('inspDesc').textContent=quiet?'':(it.litter?(LITTER_LINES[this.inspId]||''):(it.d||''));$('inspDesc').hidden=!!quiet;
+    $('inspName').textContent=quiet?'':translate(it.name);$('inspName').hidden=!!quiet;
+    const r=$('inspRare');r.style.display=quiet||it.tool||it.special?'none':'';r.textContent=translate(RARE_LABEL[it.r||1]);r.className=it.r===2?'r2':it.r===3?'r3':'';
+    $('inspDesc').textContent=quiet?'':translate(it.litter?(LITTER_LINES[this.inspId]||''):(it.d||''));$('inspDesc').hidden=!!quiet;
     const candidates=this.attachCandidates();
     $('assembleBar').hidden=!this.inspItem||this.attachMode||!!it.floor;$('attachTray').hidden=!this.attachMode;$('attachTools').hidden=!this.attachMode;
     for(const id of ['attachGuide','attachSelection','attachGesture','attachTrayLabel'])$(id).hidden=true;
     $('attachPreview').hidden=true;$('assembleIntro').hidden=true;
-    $('attachStart').disabled=candidates.length===0;$('attachStart').textContent=joined?'더 붙이기':'붙이기';$('detachLast').hidden=!joined;$('detachLast').disabled=!joined;
-    $('assembleIntro').textContent=this.assemblyNotice||(candidates.length?'「다른 물건 붙이기」에서 조각을 고르고,\n이 물건의 원하는 자리에 붙일 수 있어요.':joined?'붙일 낱개 물건이 없어요. 마지막 조각을 떼거나\n집에 다른 물건을 더 놓아 주세요.':'붙일 물건이 하나 더 필요해요.\n집에 물건을 하나 더 놓은 뒤 다시 눌러주세요.');
-    if(joined&&candidates.length&&!this.assemblyNotice)$('assembleIntro').textContent='「더 붙이기」로 조각을 더 붙일 수 있어요.\n「마지막 조각 떼기」로 하나씩 되돌릴 수 있어요.';
-    if(this.attachMode){$('attachBaseName').textContent='바탕: '+this.assemblyName(this.inspItem);$('attachGesture').textContent=G.touch?'드래그로 돌려보기 · 톡 눌러 위치 선택':'드래그로 돌려보기 · 클릭으로 위치 선택';this.attachGuide();}
+    $('attachStart').disabled=candidates.length===0;$('attachStart').textContent=translate(joined?'더 붙이기':'붙이기');$('detachLast').hidden=!joined;$('detachLast').disabled=!joined;
+    $('assembleIntro').textContent=translate(this.assemblyNotice||(candidates.length?'「붙이기」에서 조각을 고르고,\n이 물건의 원하는 자리에 붙일 수 있어요.':joined?'붙일 낱개 물건이 없어요. 마지막 조각을 떼거나\n집에 다른 물건을 더 놓아 주세요.':'붙일 물건이 하나 더 필요해요.\n집에 물건을 하나 더 놓은 뒤 다시 눌러주세요.'));
+    if(joined&&candidates.length&&!this.assemblyNotice)$('assembleIntro').textContent=translate('「더 붙이기」로 조각을 더 붙일 수 있어요.\n「떼기」로 하나씩 되돌릴 수 있어요.');
+    if(this.attachMode){$('attachBaseName').textContent=translate('바탕: ')+this.assemblyName(this.inspItem);$('attachGesture').textContent=translate(G.touch?'드래그로 돌려보기 · 톡 눌러 위치 선택':'드래그로 돌려보기 · 클릭으로 위치 선택');this.attachGuide();}
     if(this.inspObj){this.inspScene.remove(this.inspObj);Assemblage.release(this.inspObj);}
     const g=parts?Assemblage.mesh(parts):makeItemMesh(this.inspId);swapEnv(g,this.inspEnv);
     this.inspAssembly=g;const w=fitObject(g,this.inspItem?0.56:0.78);this.inspScene.add(w);this.inspObj=w;w.rotation.set(this.inspRot.x,this.inspRot.y,0);
@@ -3281,7 +3307,7 @@ const UI={
   beginAttach(){
     if(!this.attachCandidates().length)return;this.assemblyNotice='';this.attachMode=true;this.refreshInspect();
     const tray=$('attachTray');tray.replaceChildren();
-    this.attachCandidates().forEach(source=>{const b=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span');b.type='button';b.setAttribute('aria-label',ITEMS[source.id].name);b.setAttribute('aria-pressed','false');img.src=ITEMS[source.id].icon;img.alt='';label.textContent=ITEMS[source.id].name;b.append(img,label);
+    this.attachCandidates().forEach(source=>{const b=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span');b.type='button';b.setAttribute('aria-label',translate(ITEMS[source.id].name));b.setAttribute('aria-pressed','false');img.src=ITEMS[source.id].icon;img.alt='';label.textContent=translate(ITEMS[source.id].name);b.append(img,label);
       b.addEventListener('click',()=>{this.clearGhost();const g=fitObject(Assemblage.component(source.id),0.2);swapEnv(g,this.inspEnv);
         g.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{m.transparent=true;m.opacity=0.6;m.depthWrite=false;});}});
         g.visible=false;this.inspAssembly.add(g);this.pendingAttach={source,g,q:new THREE.Quaternion(),pose:null,contact:null};
@@ -3292,11 +3318,11 @@ const UI={
   attachGuide(message){
     const p=this.pendingAttach,ready=!!p?.pose;
     $('attachStep2').classList.toggle('active',!p);$('attachStep3').classList.toggle('active',!!p);
-    $('attachTitle').textContent=!p?'2. 붙일 조각을 고르세요':ready?'3. 미리보기를 보고 붙여주세요':'3. 물건에서 붙일 자리를 누르세요';
-    $('attachHelp').textContent=message||(!p?'아래 목록에서 조각 하나를 고르세요.\n집에 놓은 낱개 물건들이에요.':ready?'반투명한 조각은 아직 미리보기예요.\n다른 자리를 눌러 바꾸거나 「여기에 붙이기」를 누르세요.':G.touch?'큰 물건의 표면을 손가락으로 톡 눌러주세요.\n드래그하면 뒷면도 돌려볼 수 있어요.':'큰 물건의 표면을 클릭해 주세요.\n드래그하면 뒷면도 돌려볼 수 있어요.');
+    $('attachTitle').textContent=translate(!p?'2. 붙일 조각을 고르세요':ready?'3. 미리보기를 보고 붙여주세요':'3. 물건에서 붙일 자리를 누르세요');
+    $('attachHelp').textContent=translate(message||(!p?'아래 목록에서 조각 하나를 고르세요.\n집에 놓은 낱개 물건들이에요.':ready?'반투명한 조각은 아직 미리보기예요.\n다른 자리를 눌러 바꾸거나 「붙이기」를 누르세요.':G.touch?'큰 물건의 표면을 손가락으로 톡 눌러주세요.\n드래그하면 뒷면도 돌려볼 수 있어요.':'큰 물건의 표면을 클릭해 주세요.\n드래그하면 뒷면도 돌려볼 수 있어요.'));
     $('attachHelp').classList.toggle('miss',!!message);
-    $('attachTrayLabel').textContent=p?'선택한 조각: '+ITEMS[p.source.id].name:'붙일 조각'+(this.attachCandidates().length>3?' · 옆으로 밀어서 더 보기':'');
-    $('attachPreview').hidden=true;$('attachConfirm').disabled=!ready;$('attachConfirm').textContent='붙이기';
+    $('attachTrayLabel').textContent=p?translate('선택한 조각: ')+translate(ITEMS[p.source.id].name):translate('붙일 조각')+(this.attachCandidates().length>3?translate(' · 옆으로 밀어서 더 보기'):'');
+    $('attachPreview').hidden=true;$('attachConfirm').disabled=!ready;$('attachConfirm').textContent=translate('붙이기');
     $('attachTurn').disabled=$('attachTilt').disabled=!ready;
   },
   clearGhost(){if(this.pendingAttach){const g=this.pendingAttach.g;g.parent?.remove(g);Assemblage.release(g);}this.pendingAttach=null;},
@@ -3420,13 +3446,13 @@ const Game={
     if(G.state==='endTitle'){this.resumeAfterEnding();return;}
     if(this.launching)return;
     if(!Save.saved){if(Save.corrupt&&!Save.reset())return;this.start();return;}
-    this.launching=true;const button=$('startBtn');button.disabled=true;button.textContent='불러오는 중…';$('newGameBtn').disabled=true;
+    this.launching=true;const button=$('startBtn');button.disabled=true;button.textContent=translate('불러오는 중…');$('newGameBtn').disabled=true;
     AU.init();Input.wantLock=!G.touch;
     if(!G.touch&&canvas.requestPointerLock){try{const r=canvas.requestPointerLock();if(r?.catch)r.catch(()=>{});}catch(e){}}
     await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
     try{Save.restore();$('title').classList.add('hide');}
     catch(e){this.restoreFailed=true;Save.error('저장된 진행 상황을 불러오지 못했어요. 새로고침한 뒤 다시 시도해 주세요.');Input.enabled=false;}
-    finally{button.disabled=false;button.textContent='이어하기';$('newGameBtn').disabled=false;this.launching=false;}
+    finally{button.disabled=false;button.textContent=translate('이어하기');$('newGameBtn').disabled=false;this.launching=false;}
   },
   start(){
     Save.active=true;Save.paused=false;
@@ -3748,7 +3774,7 @@ const Game={
     G.state='surface';this.sceneKey='surface';Save.flush(true);
     G.state='endTitle';this.end=null;
     document.body.classList.remove('ending');$('endShield').classList.remove('on');
-    const b=$('startBtn');b.disabled=false;b.textContent='이어하기';$('newGameBtn').hidden=false;$('newGameBtn').disabled=false;$('title').classList.remove('hide');
+    const b=$('startBtn');b.disabled=false;b.textContent=translate('이어하기');$('newGameBtn').hidden=false;$('newGameBtn').disabled=false;$('title').classList.remove('hide');
   },
   resumeAfterEnding(){
     AU.init();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();
@@ -4022,13 +4048,13 @@ const Save={
       if(this.active){this.paused=true;this.busy=null;this.token++;this.error('다른 탭에서 진행 상황이 바뀌어 이 탭의 자동 저장을 멈췄어요.');}
       else this.read();});
   },
-  error(message){$('saveNote').hidden=false;$('saveNote').textContent=message;if(this.active&&!this.failure)UI.hint(message,8000);this.failure=true;},
+  error(message){$('saveNote').hidden=false;$('saveNote').textContent=translate(message);if(this.active&&!this.failure)UI.hint(message,8000);this.failure=true;},
   read(){
     this.saved=null;this.corrupt=false;this.storageUnavailable=false;let raw=null;
     try{raw=localStorage.getItem(this.key);}catch(e){this.storageUnavailable=true;this.error('이 브라우저에서는 자동 저장을 사용할 수 없어요.');}
     if(raw)try{const saved=JSON.parse(raw);this.validate(saved);saved.field=decodeTerrain(saved.terrain,saved.version===1?71*OLD_NY*71:TF.length);this.saved=saved;}
     catch(e){this.corrupt=true;this.error('저장된 진행 상황을 읽지 못했어요.');}
-    $('startBtn').textContent=this.saved?'이어하기':this.corrupt?'새로 시작':'시작';$('newGameBtn').hidden=!this.saved;
+    $('startBtn').textContent=translate(this.saved?'이어하기':this.corrupt?'새로 시작':'시작');$('newGameBtn').hidden=!this.saved;
   },
   validate(s){
     const ok=v=>{if(!v)throw Error('invalid save');},num=(n,a,b)=>typeof n==='number'&&Number.isFinite(n)&&n>=a&&n<=b;
@@ -4075,7 +4101,7 @@ const Save={
     catch(e){this.error('진행 상황을 저장하지 못했어요. 브라우저의 저장 공간을 확인해 주세요.');}
   },
   reset(){
-    if((this.saved||this.corrupt||this.active)&&!confirm('저장된 진행을 지우고 처음부터 시작할까요?'))return false;
+    if((this.saved||this.corrupt||this.active)&&!confirm(translate('저장된 진행을 지우고 처음부터 시작할까요?')))return false;
     try{localStorage.removeItem(this.key);}catch(e){if(!this.storageUnavailable){this.error('저장된 진행을 지우지 못했어요.');return false;}}
     this.active=false;this.paused=false;this.busy=null;this.token++;this.saved=null;this.corrupt=false;this.lastState='';this.cache=null;this.cacheRevision=-1;this.failure=false;$('saveNote').hidden=true;return true;
   },
