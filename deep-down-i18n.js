@@ -1,6 +1,8 @@
 // Korean source → English, Japanese, Simplified Chinese, Traditional Chinese.
 const DeepDownLanguage = (() => {
   const messages = {
+    "SNACK": ["SNACK", "スナック", "零食", "零食"],
+    "NEW": ["NEW", "新発売", "新品", "新品"],
     "표토": ["Topsoil", "表土", "表土", "表土"],
     "점토": ["Clay", "粘土", "黏土", "黏土"],
     "자갈": ["Gravel", "砂利", "砾石", "礫石"],

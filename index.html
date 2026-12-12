@@ -841,8 +841,8 @@ function snackBag(kind){
     c.fillStyle=P.acc;starPath(c,w*0.5,h*0.6,96,76,18);c.fill();
     drawMotif(c,kind,w*0.5,h*0.62);
     c.font='900 46px '+FONT;c.textAlign='center';c.lineJoin='round';c.lineWidth=11;c.strokeStyle='rgba(60,20,10,0.85)';c.strokeText(translate(P.label),w/2,98,w-20);c.fillStyle='#fff';c.fillText(translate(P.label),w/2,98,w-20);
-    c.font='800 15px sans-serif';c.fillStyle='rgba(255,255,255,0.92)';c.fillText('SNACK',w/2,124);
-    c.fillStyle='#fff';c.beginPath();c.arc(w-42,h-64,22,0,7);c.fill();c.fillStyle=P.bg1;c.font='900 13px sans-serif';c.fillText('NEW',w-42,h-59);
+    c.font='800 15px sans-serif';c.fillStyle='rgba(255,255,255,0.92)';c.fillText(translate('SNACK'),w/2,124);
+    c.fillStyle='#fff';c.beginPath();c.arc(w-42,h-64,22,0,7);c.fill();c.fillStyle=P.bg1;c.font='900 13px sans-serif';c.fillText(translate('NEW'),w-42,h-59,39);
     c.fillStyle='rgba(0,0,0,0.16)';c.fillRect(0,0,w,24);c.fillRect(0,h-24,w,24);
     for(let x=0;x<w;x+=6){c.fillStyle='rgba(255,255,255,0.22)';c.fillRect(x,0,2,24);c.fillRect(x,h-24,2,24);}
   });
