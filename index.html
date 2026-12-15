@@ -232,7 +232,7 @@
     #hint{top:auto !important;bottom:calc(12px + env(safe-area-inset-bottom)) !important;max-width:calc(100vw - 300px) !important;}
     #toast.show ~ #hint{top:auto !important;}
   }
-  #title.card{background:linear-gradient(rgba(255,253,246,.0) 0%,rgba(255,253,246,.0) 55%,rgba(255,253,246,.55) 100%) !important;justify-content:flex-start !important;gap:0 !important;padding-top:9vh;}
+  #title.card{background:linear-gradient(rgba(255,253,246,.0) 0%,rgba(255,253,246,.0) 55%,rgba(255,253,246,.55) 100%) !important;justify-content:flex-start !important;gap:0 !important;padding-top:max(9vh,calc(66px + env(safe-area-inset-top)));}
   .card h1.sink{display:flex;gap:.04em;font-size:min(21vw,128px) !important;line-height:1;color:#fffdf6 !important;-webkit-text-stroke:min(1.6vw,10px) #1c1009;paint-order:stroke fill;text-shadow:min(1.2vw,8px) min(1.2vw,8px) 0 #1c1009 !important;letter-spacing:0 !important;margin:0 !important;}
   .card h1.sink span{display:inline-block;}
   .card h1.sink span:nth-child(1){transform:translateY(0) rotate(-3deg);color:#ffd34d;}
@@ -287,11 +287,16 @@
   html:not(:lang(ko)) .card h1.sink span:nth-child(4){clip-path:none;}
   html:not(:lang(ko)) .card h1.sink span:last-child{clip-path:inset(0 -20% 22% -20%);}
   @media(max-height:540px){
-    #title.card{padding-top:max(6px,env(safe-area-inset-top));overflow-y:auto;}
+    #title.card{overflow-y:auto;}
+    #title.card > *{flex-shrink:0;}
     #title.card h1.sink{font-size:min(11vw,18vh) !important;}
     #tground{margin-top:6vh;flex-shrink:0;}
     #title .btn{margin-top:2vh;padding:7px 32px !important;font-size:20px !important;}
     #title .hint{margin-bottom:4px;line-height:1.35;}
+  }
+  @media(max-height:360px){
+    #title.card h1.sink{font-size:min(11vw,15vh) !important;}
+    #tground{height:4vh;margin-top:5vh;}
   }
 </style>
 </head>
