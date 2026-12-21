@@ -308,6 +308,11 @@ if (!window.CSS || !CSS.supports || !CSS.supports('touch-action', 'pan-x pan-y')
     #title.card h1.sink{font-size:min(11vw,15vh) !important;}
     #tground{height:4vh;margin-top:5vh;}
   }
+@supports not (inset: 0) {
+  #c, .ui, .card, #fade, #endShield, #insp {
+    top: 0; right: 0; bottom: 0; left: 0;
+  }
+}
 </style>
 </head>
 <body>
